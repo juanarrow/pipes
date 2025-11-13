@@ -5,7 +5,15 @@ import { Directive, ElementRef, HostListener, Input, OnInit, Renderer2 } from '@
   standalone: true
 })
 export class HighlightDirective implements OnInit {
-  @Input() appHighlight: string = 'yellow';
+  private _appHighlight:string = 'yellow';
+  @Input() set appHighlight(color:string){
+    if(color) this._appHighlight = color;
+  }
+
+  get appHighlight():string{
+    return this._appHighlight;
+  }
+
   @Input() highlightDefault: string = '';
   
   private originalBackground: string = '';
